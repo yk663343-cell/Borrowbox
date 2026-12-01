@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBox | Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #263238;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #263238;
+        }
+
+        .card button {
+            background: #263238;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>BorrowBox Admin Panel</h1>
+    <p>Welcome, Administrator!</p>
+    <button class="logout" onclick="logoutAdmin()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2>Users</h2>
+            <p>Manage registered users</p>
+            <button onclick="alert('User management coming soon!')">
+                View Users
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Items</h2>
+            <p>Manage listed items</p>
+            <button onclick="alert('Item management coming soon!')">
+                View Items
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Borrow Requests</h2>
+            <p>Manage borrowing requests</p>
+            <button onclick="alert('Request management coming soon!')">
+                View Requests
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Dashboard</h2>
+            <p>BorrowBox administration</p>
+            <button onclick="location.reload()">
+                Refresh
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function checkAdminAccess() {
+
+    try {
+
+        const response = await fetch("/api/admin/dashboard");
+
+        if (response.status === 403 || response.status === 401) {
+
+            alert("Access denied! Admin login required.");
+
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok) {
+
+            alert("Unable to verify admin access.");
+
+            window.location.href = "login.html";
+        }
+
+    } catch (error) {
+
+        alert("Unable to connect to server.");
+
+    }
+}
+
+async function logoutAdmin() {
+
+    try {
+
+        await fetch("/api/users/logout", {
+            method: "POST"
+        });
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        alert("Unable to logout.");
+
+    }
+}
+
+checkAdminAccess();
+
+</script>
+
+</body>
+</html>

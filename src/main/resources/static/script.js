@@ -14,8 +14,38 @@ function searchItems() {
     });
 }
 
-function borrowItem(itemName) {
-    alert("Borrow request selected for: " + itemName);
+async function borrowItem(itemName) {
+    let borrowerEmail = prompt("Enter your registered email:");
+
+    if (!borrowerEmail) {
+        alert("Email is required to send a borrow request.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/borrow/request", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                itemName: itemName,
+                borrowerEmail: borrowerEmail
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        const result = await response.json();
+
+        alert("Borrow request submitted successfully! Status: " + result.status);
+
+    } catch (error) {
+        alert("Unable to submit borrow request. Please try again.");
+        console.error(error);
+    }
 }
 
 async function loadItems() {

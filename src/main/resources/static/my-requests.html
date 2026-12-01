@@ -1,0 +1,130 @@
+?variant="standard" title="My Requests Page" id="63821"}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBox - My Requests</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #263b5e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #263b5e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .request-card {
+            background: white;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px #ddd;
+        }
+
+        .status {
+            color: #d18b00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>BorrowBox</h1>
+    <h2>My Borrow Requests</h2>
+</header>
+
+<div class="container">
+
+    <h2>Check Your Requests</h2>
+
+    <input type="email" id="email" placeholder="Enter your registered email" required>
+
+    <button onclick="loadRequests()">View My Requests</button>
+
+    <div id="requests"></div>
+
+</div>
+
+<script>
+async function loadRequests() {
+
+    const email = document.getElementById("email").value;
+    const container = document.getElementById("requests");
+
+    if (!email) {
+        alert("Please enter your email.");
+        return;
+    }
+
+    container.innerHTML = "Loading requests...";
+
+    try {
+        const response = await fetch(
+            "/api/borrow/my-requests?email=" + encodeURIComponent(email)
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch requests");
+        }
+
+        const requests = await response.json();
+
+        container.innerHTML = "";
+
+        if (requests.length === 0) {
+            container.innerHTML = "<p>No borrow requests found.</p>";
+            return;
+        }
+
+        requests.forEach(request => {
+
+            const card = document.createElement("div");
+            card.className = "request-card";
+
+            card.innerHTML = `
+                <h3>${request.itemName}</h3>
+                <p>Request ID: ${request.id}</p>
+                <p>Status: <span class="status">${request.status}</span></p>
+            `;
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.innerHTML = "Something went wrong. Please try again.";
+    }
+}
+</script>
+
+</body>
+</html>

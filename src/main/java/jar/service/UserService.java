@@ -23,6 +23,7 @@ public class UserService {
             return "Email already registered!";
         }
 
+        user.setRole("USER");
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         userRepository.save(user);
@@ -30,18 +31,18 @@ public class UserService {
         return "Registration successful!";
     }
 
-    public String loginUser(String email, String password) {
+    public User authenticateUser(String email, String password) {
 
         User user = userRepository.findByEmail(email).orElse(null);
 
         if (user == null) {
-            return "User not found!";
+            return null;
         }
 
         if (passwordEncoder.matches(password, user.getPassword())) {
-            return "Login successful!";
+            return user;
         }
 
-        return "Invalid password!";
+        return null;
     }
 }
