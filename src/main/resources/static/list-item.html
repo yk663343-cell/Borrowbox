@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBox - List Your Item</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>BorrowBox</h1>
+    <p>Share Your Items and Earn!</p>
+</header>
+
+<section class="login-section">
+    <div class="login-box">
+        <h2>List Your Item</h2>
+
+        <form id="itemForm">
+            <input type="text" id="itemName"
+                   placeholder="Enter Item Name" required>
+
+            <input type="text" id="category"
+                   placeholder="Enter Category" required>
+
+            <input type="number" id="price"
+                   placeholder="Rental Price Per Day (₹)" min="1" required>
+
+            <textarea id="description"
+                      placeholder="Enter Item Description"
+                      required></textarea>
+
+            <button type="submit">Submit Item</button>
+        </form>
+
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+</section>
+
+<script>
+document.getElementById("itemForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("Item form submitted! Backend connection will be added next.");
+});
+</script>
+
+</body>
+</html>

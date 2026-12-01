@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBox | Borrow What You Need</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+
+        <a href="#" class="logo">BorrowBox</a>
+
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#items">Items</a>
+            <a href="#about">About</a>
+            <button onclick="window.location.href='login.html'">Login</button>
+        </nav>
+
+    </div>
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            BORROW SMART • PAY ONLY FOR USE
+        </div>
+
+        <h1>
+            Borrow What You Need.<br>
+            <span>When You Need It.</span>
+        </h1>
+
+        <p>
+            Find useful items around you and borrow them for a limited time
+            at affordable prices.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for cameras, laptops, projectors..."
+            >
+            <button onclick="searchItems()">Search</button>
+        </div>
+
+        <div class="hero-actions">
+            <a href="#items">Explore Items</a>
+            <a href="#list-item">List Your Item</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="categories" id="categories">
+
+    <div class="section-heading">
+        <span>EXPLORE</span>
+        <h2>Browse Categories</h2>
+        <p>Find the right item for your temporary needs.</p>
+    </div>
+
+    <div class="category-container">
+
+        <div class="category-card">
+            <div class="category-icon">📷</div>
+            <h3>Cameras</h3>
+            <p>Photography</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">💻</div>
+            <h3>Laptops</h3>
+            <p>Education & Work</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">📽️</div>
+            <h3>Projectors</h3>
+            <p>Events & Presentations</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">🔧</div>
+            <h3>Tools</h3>
+            <p>Home & Repair</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">📚</div>
+            <h3>Books</h3>
+            <p>Study Material</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">🎮</div>
+            <h3>Others</h3>
+            <p>More Items</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="items-section" id="items">
+
+    <div class="section-heading">
+        <span>POPULAR ITEMS</span>
+        <h2>Available Items</h2>
+        <p>Borrow useful items without buying them permanently.</p>
+    </div>
+
+    <div class="items-container">
+
+        <div class="card">
+
+            <img
+                src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500"
+                alt="Camera"
+            >
+
+            <div class="card-content">
+
+                <div class="item-category">
+                    Photography
+                </div>
+
+                <h3>Camera</h3>
+
+                <p>
+                    Good condition camera suitable for events,
+                    photography and college projects.
+                </p>
+
+                <div class="item-bottom">
+
+                    <div>
+                        <small>Rental Price</small>
+                        <h4>₹300 <span>/ day</span></h4>
+                    </div>
+
+                    <button onclick="window.location.href='borrow.html'">
+    Borrow
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <img
+                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+                alt="Laptop"
+            >
+
+            <div class="card-content">
+
+                <div class="item-category">
+                    Electronics
+                </div>
+
+                <h3>Laptop</h3>
+
+                <p>
+                    Laptop available for temporary educational
+                    and project-related use.
+                </p>
+
+                <div class="item-bottom">
+
+                    <div>
+                        <small>Rental Price</small>
+                        <h4>₹500 <span>/ day</span></h4>
+                    </div>
+
+                    <button onclick="window.location.href='borrow.html'">
+    Borrow
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <img
+                src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=500"
+                alt="Projector"
+            >
+
+            <div class="card-content">
+
+                <div class="item-category">
+                    Events
+                </div>
+
+                <h3>Projector</h3>
+
+                <p>
+                    Projector suitable for college presentations,
+                    meetings and small events.
+                </p>
+
+                <div class="item-bottom">
+
+                    <div>
+                        <small>Rental Price</small>
+                        <h4>₹400 <span>/ day</span></h4>
+                    </div>
+
+                    <button onclick="window.location.href='borrow.html'">
+    Borrow
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="how-it-works" id="about">
+
+    <div class="section-heading">
+        <span>SIMPLE PROCESS</span>
+        <h2>How BorrowBox Works</h2>
+        <p>Borrow an item in just a few simple steps.</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-number">01</div>
+
+            <h3>Search</h3>
+
+            <p>
+                Search for the item you need on BorrowBox.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">02</div>
+
+            <h3>Select</h3>
+
+            <p>
+                Check the item details and rental price.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">03</div>
+
+            <h3>Request</h3>
+
+            <p>
+                Send a borrowing request to the owner.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">04</div>
+
+            <h3>Borrow</h3>
+
+            <p>
+                Pay the agreed amount and use the item.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="list-item-section" id="list-item">
+
+    <div class="list-item-content">
+
+        <span>SHARE & EARN</span>
+
+        <h2>
+            Have Something You Don't Use Every Day?
+        </h2>
+
+        <p>
+            List your unused items on BorrowBox and let others
+            borrow them for a fixed rental price.
+        </p>
+
+       <a href="list-item.html">
+    List Your Item
+</a>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h2>BorrowBox</h2>
+            <p>Borrow smart. Use more. Buy less.</p>
+        </div>
+
+        <p>
+            © 2026 BorrowBox | B.Tech Semester Project
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

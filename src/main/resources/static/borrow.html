@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Item | BorrowBox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <a href="index.html" class="logo">BorrowBox</a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="index.html#items">Items</a>
+            <button onclick="window.location.href='login.html'">Login</button>
+        </nav>
+    </div>
+</header>
+
+<section class="borrow-page">
+
+    <div class="borrow-container">
+
+        <div class="borrow-image">
+            <img id="borrowImage"
+                 src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700"
+                 alt="Borrow Item">
+        </div>
+
+        <div class="borrow-details">
+
+            <span class="item-category">PHOTOGRAPHY</span>
+
+            <h1 id="borrowItemName">Camera</h1>
+
+            <p class="borrow-description">
+                Good condition camera suitable for events,
+                photography and college projects.
+            </p>
+
+            <div class="price-box">
+                <span>Rental Price</span>
+                <h2>₹<span id="pricePerDay">300</span> <small>/ day</small></h2>
+            </div>
+
+            <div class="duration-box">
+
+                <label>Borrowing Duration</label>
+
+                <div class="duration-control">
+                    <button onclick="changeDays(-1)">−</button>
+
+                    <span id="days">1</span>
+
+                    <span>Day</span>
+
+                    <button onclick="changeDays(1)">+</button>
+                </div>
+
+            </div>
+
+            <div class="bill">
+
+                <div>
+                    <span>Rental Amount</span>
+                    <strong>₹<span id="rentalAmount">300</span></strong>
+                </div>
+
+                <div>
+                    <span>Security Deposit</span>
+                    <strong>₹<span id="deposit">1000</span></strong>
+                </div>
+
+                <div class="total">
+                    <span>Total Payable</span>
+                    <strong>₹<span id="totalAmount">1300</span></strong>
+                </div>
+
+            </div>
+
+            <button class="request-button" onclick="sendBorrowRequest()">
+                Send Borrow Request
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
