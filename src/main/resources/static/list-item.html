@@ -39,10 +39,35 @@
 </section>
 
 <script>
-document.getElementById("itemForm").addEventListener("submit", function(event) {
+document.getElementById("itemForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    alert("Item form submitted! Backend connection will be added next.");
+    const item = {
+        itemName: document.getElementById("itemName").value,
+        category: document.getElementById("category").value,
+        price: Number(document.getElementById("price").value),
+        description: document.getElementById("description").value
+    };
+
+    try {
+        const response = await fetch("/api/items/add", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(item)
+        });
+
+        if (response.ok) {
+            alert("Your item has been listed successfully!");
+            document.getElementById("itemForm").reset();
+        } else {
+            alert("Unable to list your item. Please try again.");
+        }
+
+    } catch (error) {
+        alert("Unable to connect to the server.");
+    }
 });
 </script>
 
