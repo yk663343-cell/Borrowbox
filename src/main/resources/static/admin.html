@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BorrowBox | Admin Dashboard</title>
 
     <style>
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
@@ -31,7 +34,7 @@
 
         .card {
             background: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 10px;
             text-align: center;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -58,86 +61,458 @@
             cursor: pointer;
             border-radius: 5px;
         }
+
+        .section {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .record {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+
+        .record:last-child {
+            border-bottom: none;
+        }
+
+        .action {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .approve {
+            background: #2e7d32;
+        }
+
+        .reject {
+            background: #c62828;
+        }
+
     </style>
+
 </head>
 
 <body>
 
 <header>
+
     <h1>BorrowBox Admin Panel</h1>
+
     <p>Welcome, Administrator!</p>
-    <button class="logout" onclick="logoutAdmin()">Logout</button>
+
+    <button class="logout" onclick="logoutAdmin()">
+        Logout
+    </button>
+
 </header>
+
 
 <div class="container">
 
     <div class="dashboard">
 
         <div class="card">
+
             <h2>Users</h2>
-            <p>Manage registered users</p>
-            <button onclick="alert('User management coming soon!')">
+
+            <h3 id="userCount">0</h3>
+
+            <p>Registered Users</p>
+
+            <button onclick="viewUsers()">
                 View Users
             </button>
+
         </div>
 
+
         <div class="card">
+
             <h2>Items</h2>
-            <p>Manage listed items</p>
-            <button onclick="alert('Item management coming soon!')">
+
+            <h3 id="itemCount">0</h3>
+
+            <p>Listed Items</p>
+
+            <button onclick="viewItems()">
                 View Items
             </button>
+
         </div>
 
+
         <div class="card">
+
             <h2>Borrow Requests</h2>
-            <p>Manage borrowing requests</p>
-            <button onclick="alert('Request management coming soon!')">
+
+            <h3 id="requestCount">0</h3>
+
+            <p>Total Requests</p>
+
+            <button onclick="viewRequests()">
                 View Requests
             </button>
+
         </div>
 
+
         <div class="card">
+
             <h2>Dashboard</h2>
-            <p>BorrowBox administration</p>
-            <button onclick="location.reload()">
+
+            <p>BorrowBox Administration</p>
+
+            <button onclick="loadDashboard()">
                 Refresh
             </button>
+
         </div>
 
     </div>
 
+
+    <section class="section" id="usersSection">
+
+        <h2>Registered Users</h2>
+
+        <div id="usersList">Loading...</div>
+
+    </section>
+
+
+    <section class="section" id="itemsSection">
+
+        <h2>All Listed Items</h2>
+
+        <div id="itemsList">Loading...</div>
+
+    </section>
+
+
+    <section class="section" id="requestsSection">
+
+        <h2>Borrow Requests</h2>
+
+        <div id="requestsList">Loading...</div>
+
+    </section>
+
 </div>
 
+
 <script>
+
+function hideSections() {
+
+    document.getElementById("usersSection").style.display = "none";
+
+    document.getElementById("itemsSection").style.display = "none";
+
+    document.getElementById("requestsSection").style.display = "none";
+
+}
+
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(url, options);
+
+    if (response.status === 401 || response.status === 403) {
+
+        alert("Admin login required!");
+
+        window.location.href = "login.html";
+
+        throw new Error("Access denied");
+
+    }
+
+    if (!response.ok) {
+
+        throw new Error("Request failed");
+
+    }
+
+    return response.json();
+
+}
+
 
 async function checkAdminAccess() {
 
     try {
 
-        const response = await fetch("/api/admin/dashboard");
-
-        if (response.status === 403 || response.status === 401) {
-
-            alert("Access denied! Admin login required.");
-
-            window.location.href = "login.html";
-            return;
-        }
-
-        if (!response.ok) {
-
-            alert("Unable to verify admin access.");
-
-            window.location.href = "login.html";
-        }
+        await loadDashboard();
 
     } catch (error) {
 
-        alert("Unable to connect to server.");
+        console.error(error);
 
     }
+
 }
+
+
+async function loadDashboard() {
+
+    try {
+
+        const data = await apiRequest("/api/admin/dashboard");
+
+        document.getElementById("userCount").textContent = data.totalUsers;
+
+        document.getElementById("itemCount").textContent = data.totalItems;
+
+        document.getElementById("requestCount").textContent = data.totalRequests;
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+
+async function viewUsers() {
+
+    hideSections();
+
+    const section = document.getElementById("usersSection");
+
+    const list = document.getElementById("usersList");
+
+    section.style.display = "block";
+
+    list.textContent = "Loading users...";
+
+    try {
+
+        const users = await apiRequest("/api/admin/users");
+
+        list.innerHTML = "";
+
+        if (users.length === 0) {
+
+            list.textContent = "No registered users found.";
+
+            return;
+
+        }
+
+        users.forEach(user => {
+
+            const div = document.createElement("div");
+
+            div.className = "record";
+
+            const name = document.createElement("h3");
+            name.textContent = user.name;
+
+            const email = document.createElement("p");
+            email.textContent = "Email: " + user.email;
+
+            const role = document.createElement("p");
+            role.textContent = "Role: " + user.role;
+
+            div.append(name, email, role);
+
+            list.appendChild(div);
+
+        });
+
+    } catch (error) {
+
+        list.textContent = "Unable to load users.";
+
+    }
+
+}
+
+
+async function viewItems() {
+
+    hideSections();
+
+    const section = document.getElementById("itemsSection");
+
+    const list = document.getElementById("itemsList");
+
+    section.style.display = "block";
+
+    list.textContent = "Loading items...";
+
+    try {
+
+        const items = await apiRequest("/api/admin/items");
+
+        list.innerHTML = "";
+
+        if (items.length === 0) {
+
+            list.textContent = "No items available.";
+
+            return;
+
+        }
+
+        items.forEach(item => {
+
+            const div = document.createElement("div");
+
+            div.className = "record";
+
+            const name = document.createElement("h3");
+            name.textContent = item.itemName;
+
+            const category = document.createElement("p");
+            category.textContent = "Category: " + item.category;
+
+            const price = document.createElement("p");
+            price.textContent = "Price: ₹" + item.price;
+
+            const description = document.createElement("p");
+            description.textContent = "Description: " + item.description;
+
+            div.append(name, category, price, description);
+
+            list.appendChild(div);
+
+        });
+
+    } catch (error) {
+
+        list.textContent = "Unable to load items.";
+
+    }
+
+}
+
+
+async function viewRequests() {
+
+    hideSections();
+
+    const section = document.getElementById("requestsSection");
+
+    const list = document.getElementById("requestsList");
+
+    section.style.display = "block";
+
+    list.textContent = "Loading requests...";
+
+    try {
+
+        const requests = await apiRequest("/api/admin/requests");
+
+        list.innerHTML = "";
+
+        if (requests.length === 0) {
+
+            list.textContent = "No borrow requests found.";
+
+            return;
+
+        }
+
+        requests.forEach(request => {
+
+            const div = document.createElement("div");
+
+            div.className = "record";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Request #" + request.id;
+
+            const item = document.createElement("p");
+            item.textContent = "Item: " + request.itemName;
+
+            const email = document.createElement("p");
+            email.textContent = "Borrower: " + request.borrowerEmail;
+
+            const status = document.createElement("p");
+            status.textContent = "Status: " + request.status;
+
+            div.append(heading, item, email, status);
+
+            if (request.status === "Pending") {
+
+                const approveButton = document.createElement("button");
+
+                approveButton.className = "action approve";
+
+                approveButton.textContent = "Approve";
+
+                approveButton.onclick = () => updateRequest(request.id, "Approved");
+
+
+                const rejectButton = document.createElement("button");
+
+                rejectButton.className = "action reject";
+
+                rejectButton.textContent = "Reject";
+
+                rejectButton.onclick = () => updateRequest(request.id, "Rejected");
+
+                div.append(approveButton, rejectButton);
+
+            }
+
+            list.appendChild(div);
+
+        });
+
+    } catch (error) {
+
+        list.textContent = "Unable to load borrow requests.";
+
+    }
+
+}
+
+
+async function updateRequest(id, status) {
+
+    try {
+
+        const data = await apiRequest(
+            "/api/admin/requests/" + id + "/status",
+            {
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    status: status
+                })
+            }
+        );
+
+       alert("Request successfully " + status + "!");
+
+        await viewRequests();
+
+        await loadDashboard();
+
+    } catch (error) {
+
+        alert("Unable to update request status.");
+
+    }
+
+}
+
 
 async function logoutAdmin() {
 
@@ -154,11 +529,14 @@ async function logoutAdmin() {
         alert("Unable to logout.");
 
     }
+
 }
+
 
 checkAdminAccess();
 
 </script>
 
 </body>
+
 </html>
