@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BorrowBox</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .profile-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: #172554;
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .profile-header h1 {
+            margin-bottom: 10px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .profile-card h2 {
+            margin-bottom: 20px;
+        }
+
+        .profile-details p {
+            margin: 12px 0;
+            font-size: 16px;
+        }
+
+        .request-card {
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .Pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .Approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .Rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .profile-actions button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #172554;
+            color: white;
+        }
+
+        .profile-actions .logout-btn {
+            background: #dc3545;
+        }
+
+        .empty-message {
+            color: #777;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <a href="index.html" class="logo">BorrowBox</a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="index.html#items">Items</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </div>
+</header>
+
+<main class="profile-container">
+
+    <section class="profile-header">
+        <h1>My Profile</h1>
+        <p>Manage your account and borrowing activities.</p>
+    </section>
+
+    <section class="profile-card">
+        <h2>My Account</h2>
+
+        <div class="profile-details">
+            <p><strong>Name:</strong> <span id="userName">Loading...</span></p>
+            <p><strong>Email:</strong> <span id="userEmail">Loading...</span></p>
+            <p><strong>Role:</strong> <span id="userRole">Loading...</span></p>
+        </div>
+    </section>
+
+    <section class="profile-card">
+        <h2>My Requests</h2>
+        <div id="requestsContainer">
+            <p class="empty-message">Loading requests...</p>
+        </div>
+    </section>
+
+    <section class="profile-card">
+        <h2>My Borrowed Items</h2>
+        <div id="borrowedContainer">
+            <p class="empty-message">Loading borrowed items...</p>
+        </div>
+    </section>
+
+    <section class="profile-card">
+        <h2>Account Actions</h2>
+
+        <div class="profile-actions">
+            <button id="adminButton" style="display:none"
+                onclick="window.location.href='admin.html'">
+                Admin Dashboard
+            </button>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h2>BorrowBox</h2>
+            <p>Borrow smart. Use more. Buy less.</p>
+        </div>
+
+        <p>© 2026 BorrowBox | B.Tech Semester Project</p>
+    </div>
+</footer>
+
+<script>
+
+async function loadProfile() {
+
+    try {
+
+        const response = await fetch("/api/users/me");
+
+        if (response.status === 401) {
+            alert("Please login first.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load profile");
+        }
+
+        const user = await response.json();
+
+        document.getElementById("userName").textContent = user.name;
+        document.getElementById("userEmail").textContent = user.email;
+        document.getElementById("userRole").textContent = user.role;
+
+        if (user.role === "ADMIN") {
+            document.getElementById("adminButton").style.display = "inline-block";
+        }
+
+        loadRequests();
+
+    } catch (error) {
+
+        alert("Unable to load profile. Please try again.");
+        console.error(error);
+
+    }
+}
+
+
+async function loadRequests() {
+
+    const requestsContainer =
+        document.getElementById("requestsContainer");
+
+    const borrowedContainer =
+        document.getElementById("borrowedContainer");
+
+    try {
+
+        const response = await fetch("/api/borrow/my-requests");
+
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load requests");
+        }
+
+        const requests = await response.json();
+
+        requestsContainer.innerHTML = "";
+        borrowedContainer.innerHTML = "";
+
+        const borrowedItems = requests.filter(function(request) {
+            return request.status === "Approved";
+        });
+
+        if (requests.length === 0) {
+            requestsContainer.textContent = "You have not sent any borrow requests yet.";
+        }
+
+        requests.forEach(function(request) {
+
+            const card = document.createElement("div");
+            card.className = "request-card";
+
+            const item = document.createElement("h3");
+            item.textContent = request.itemName;
+
+            const status = document.createElement("span");
+            status.className = "status " + request.status;
+            status.textContent = request.status;
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = "Request Status: ";
+
+            paragraph.appendChild(status);
+
+            card.appendChild(item);
+            card.appendChild(paragraph);
+
+            requestsContainer.appendChild(card);
+
+        });
+
+        if (borrowedItems.length === 0) {
+
+            borrowedContainer.textContent =
+                "No approved borrowed items yet.";
+
+        } else {
+
+            borrowedItems.forEach(function(request) {
+
+                const card = document.createElement("div");
+                card.className = "request-card";
+
+                const item = document.createElement("h3");
+                item.textContent = request.itemName;
+
+                const status = document.createElement("p");
+                status.textContent = "Status: Approved";
+
+                card.appendChild(item);
+                card.appendChild(status);
+
+                borrowedContainer.appendChild(card);
+
+            });
+
+        }
+
+    } catch (error) {
+
+        requestsContainer.textContent =
+            "Unable to load requests.";
+
+        borrowedContainer.textContent =
+            "Unable to load borrowed items.";
+
+        console.error(error);
+
+    }
+}
+
+
+async function logout() {
+
+    try {
+
+        const response = await fetch("/api/users/logout", {
+            method: "POST"
+        });
+
+        if (response.ok) {
+            alert("Logout successful!");
+            window.location.href = "login.html";
+        } else {
+            alert("Unable to logout. Please try again.");
+        }
+
+    } catch (error) {
+
+        alert("Something went wrong during logout.");
+        console.error(error);
+
+    }
+
+}
+
+
+document.addEventListener("DOMContentLoaded", loadProfile);
+
+</script>
+
+</body>
+</html>

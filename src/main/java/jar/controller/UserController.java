@@ -47,7 +47,32 @@ public class UserController {
         return ResponseEntity.ok(Map.of(
                 "message", "Login successful!",
                 "name", authenticatedUser.getName(),
+                "email", authenticatedUser.getEmail(),
                 "role", authenticatedUser.getRole()
+        ));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<?> getProfile(HttpSession session) {
+
+        String email = (String) session.getAttribute("userEmail");
+
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Please login first"));
+        }
+
+        User user = userService.getUserByEmail(email);
+
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("message", "User not found"));
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "name", user.getName(),
+                "email", user.getEmail(),
+                "role", user.getRole()
         ));
     }
 
