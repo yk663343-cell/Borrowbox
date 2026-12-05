@@ -2,6 +2,7 @@ package jar.service;
 
 import jar.model.User;
 import jar.repository.UserRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -20,15 +21,18 @@ public class UserService {
     public String registerUser(User user) {
 
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-            return "Email already registered!";
+            return "Email already registered! Please login.";
         }
 
         user.setRole("USER");
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        userRepository.save(user);
-
-        return "Registration successful!";
+        try {
+            userRepository.save(user);
+            return "Registration successful!";
+        } catch (DataIntegrityViolationException e) {
+            return "Email already registered! Please login.";
+        }
     }
 
     public User authenticateUser(String email, String password) {
